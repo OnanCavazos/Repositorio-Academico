@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Gestionar Cuenta{% endblock %}
+{% block content %}
+<section>
+    <h2>Gestión de Cuenta</h2>
+    <p>Bienvenido, <strong>{{ user.username }}</strong>. Aquí puedes gestionar tu cuenta.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div style="color: {% if message.tags == 'success' %}green{% else %}red{% endif %}; 
+                        background: {% if message.tags == 'success' %}#e6ffe6{% else %}#ffe6e6{% endif %}; 
+                        padding: 10px; border-radius: 5px; margin: 10px 0;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
+        
+        <!-- Cambiar Contraseña -->
+        <div style="background: #f9f9f9; padding: 20px; border-radius: 8px;">
+            <h3 style="color: #FF3B3B;">Cambiar Contraseña</h3>
+            <form method="post">
+                {% csrf_token %}
+                <label for="old_password">Contraseña Actual:</label>
+                <input type="password" id="old_password" name="old_password" required style="width: 100%;">
+                
+                <label for="new_password1" style="margin-top: 10px; display: block;">Nueva Contraseña:</label>
+                <input type="password" id="new_password1" name="new_password1" required style="width: 100%;">
+                <small>Mínimo 8 caracteres</small>
+                
+                <label for="new_password2" style="margin-top: 10px; display: block;">Confirmar Nueva Contraseña:</label>
+                <input type="password" id="new_password2" name="new_password2" required style="width: 100%;">
+                
+                <button type="submit" name="cambiar_password" class="save-btn" style="margin-top: 15px; width: 100%;">
+                    Cambiar Contraseña
+                </button>
+            </form>
+        </div>
+
+        <!-- Cambiar Nombre de Usuario -->
+        <div style="background: #f9f9f9; padding: 20px; border-radius: 8px;">
+            <h3 style="color: #FF3B3B;">Cambiar Nombre de Usuario</h3>
+            <form method="post">
+                {% csrf_token %}
+                <label for="new_username">Nuevo Nombre de Usuario:</label>
+                <input type="text" id="new_username" name="new_username" value="{{ user.username }}" required style="width: 100%;">
+                
+                <button type="submit" name="cambiar_username" class="edit-btn" style="margin-top: 15px; width: 100%;">
+                    Cambiar Usuario
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div style="margin-top: 30px; text-align: center;">
+        <a href="{% url 'admin_panel' %}" class="cancel-btn">Volver al Panel</a>
+    </div>
+</section>
+{% endblock %}

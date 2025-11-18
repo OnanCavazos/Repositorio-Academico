@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Iniciar Sesión - Repositorio Académico{% endblock %}
+{% block content %}
+<section>
+    <h2>Bienvenido al Repositorio Académico</h2>
+    <p>Inicia sesión para acceder al sistema de gestión de trabajos académicos.</p>
+    
+    {% if error %}
+        <p style="color: red; background: #ffe6e6; padding: 10px; border-radius: 5px; border: 1px solid red;">
+            {{ error }}
+        </p>
+    {% endif %}
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div style="color: green; background: #e6ffe6; padding: 10px; border-radius: 5px; border: 1px solid green; margin: 10px 0;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    <div style="max-width: 400px; margin: 30px auto; padding: 20px; background: #f9f9f9; border-radius: 8px;">
+        <h3 style="text-align: center; color: #FF3B3B;">Iniciar Sesión</h3>
+        
+        <form method="post">
+            {% csrf_token %}
+            <label for="username">Usuario:</label>
+            <input type="text" id="username" name="username" required style="width: 100%;">
+            
+            <label for="password" style="margin-top: 15px; display: block;">Contraseña:</label>
+            <input type="password" id="password" name="password" required style="width: 100%;">
+            
+            <button type="submit" style="margin-top: 20px; width: 100%; padding: 12px; background: #FF3B3B; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                Ingresar al Sistema
+            </button>
+        </form>
+        
+        <div style="margin-top: 20px; text-align: center; padding-top: 20px; border-top: 1px solid #ddd;">
+            <p>¿No tienes una cuenta? <a href="{% url 'registro' %}" style="color: #FF3B3B;">Regístrate aquí</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

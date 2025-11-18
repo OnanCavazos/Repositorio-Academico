@@ -1,0 +1,415 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+header {
+    background: #FF3B3B;
+    color: white;
+    padding: 15px 0;
+    font-family: 'Roboto Condensed', sans-serif;
+    text-transform: uppercase;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    width: 90%;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.logo {
+    height: 90px;
+    margin-right: 30px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+main {
+    padding: 20px;
+}
+
+section {
+    background: white;
+    color: #000000;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(255, 59, 59, 0.5);
+    max-width: 800px;
+}
+
+h1 {
+    margin: 0;
+}
+
+h2 {
+    font-family: 'Roboto Condensed', sans-serif;
+    text-transform: uppercase;
+    color: #FF3B3B;
+    margin-top: 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+input, textarea, button {
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 2px solid #FF3B3B;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+button {
+    background: #FF3B3B;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-family: 'Roboto Condensed', sans-serif;
+    text-transform: uppercase;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #CC2F2F;
+}
+
+.file-item {
+    background: #f8f8f8;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 8px;
+    text-align: left;
+    border-left: 5px solid #FF3B3B;
+}
+
+.download-btn {
+    display: inline-block;
+    background: #FF3B3B;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 10px;
+    transition: background 0.3s;
+}
+
+.download-btn:hover {
+    background: #CC2F2F;
+}
+.filter-container {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.filter-container select {
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 2px solid #FF3B3B;
+    margin-left: 10px;
+}
+
+.file-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.edit-btn, .delete-btn, .save-btn, .cancel-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Roboto', sans-serif;
+    transition: background 0.3s;
+}
+
+.edit-btn {
+    background: #4CAF50;
+    color: white;
+}
+
+.edit-btn:hover {
+    background: #3e8e41;
+}
+
+.delete-btn {
+    background: #f44336;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #d32f2f;
+}
+
+.save-btn {
+    background: #2196F3;
+    color: white;
+}
+
+.save-btn:hover {
+    background: #0b7dda;
+}
+
+.cancel-btn {
+    background: #ff9800;
+    color: white;
+}
+
+.cancel-btn:hover {
+    background: #e68a00;
+}
+
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+    padding: 15px;
+    background: #f0f0f0;
+    border-radius: 5px;
+}
+
+.edit-form input, .edit-form select {
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.view-all {
+    display: inline-block;
+    margin-top: 10px;
+    color: #FF3B3B;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.view-all:hover {
+    text-decoration: underline;
+}
+.download-btn, .edit-btn, .delete-btn, .save-btn, .cancel-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Roboto', sans-serif;
+    transition: all 0.3s;
+    font-size: 14px;
+    text-align: center;
+    min-width: 120px;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.download-btn {
+    background: #FF3B3B;
+    color: white;
+    margin-top: 0; /* Eliminamos el margen superior que tenía antes */
+}
+
+.download-btn:hover {
+    background: #CC2F2F;
+}
+
+.edit-btn {
+    background: #4CAF50;
+    color: white;
+}
+
+.edit-btn:hover {
+    background: #3e8e41;
+}
+
+.delete-btn {
+    background: #f44336;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #d32f2f;
+}
+
+.save-btn {
+    background: #2196F3;
+    color: white;
+}
+
+.save-btn:hover {
+    background: #0b7dda;
+}
+
+.cancel-btn {
+    background: #ff9800;
+    color: white;
+}
+
+.cancel-btn:hover {
+    background: #e68a00;
+}
+
+/* Ajustes para el contenedor de acciones */
+.file-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+/* Asegurar que los botones mantengan el mismo tamaño */
+.file-actions a, 
+.file-actions button {
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+    box-sizing: border-box;
+}
+.filter-container {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-container label {
+    font-weight: bold;
+    color: #333;
+}
+
+.filter-container select {
+    padding: 8px 12px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 2px solid #FF3B3B;
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.filter-container select:hover {
+    border-color: #CC2F2F;
+}
+
+.filter-container select:focus {
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 59, 59, 0.5);
+}
+.filter-container {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-container label {
+    font-weight: bold;
+    color: #333;
+}
+
+.filter-container select {
+    padding: 8px 12px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 2px solid #FF3B3B;
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.filter-container select:hover {
+    border-color: #CC2F2F;
+}
+
+.filter-container select:focus {
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 59, 59, 0.5);
+}
+/* Estilos para el dropdown del menú */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    min-width: 200px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-radius: 5px;
+    z-index: 1000;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu li {
+    margin: 0;
+}
+
+.dropdown-menu a {
+    color: #333 !important;
+    padding: 10px 15px;
+    display: block;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-menu a:hover {
+    background: #f5f5f5;
+    color: #FF3B3B !important;
+}
+
+/* Estilos para mensajes */
+.messages {
+    margin: 10px 0;
+}
+
+.message {
+    padding: 10px;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+
+.message.success {
+    background: #e6ffe6;
+    color: green;
+    border: 1px solid green;
+}
+
+.message.error {
+    background: #ffe6e6;
+    color: red;
+    border: 1px solid red;
+}

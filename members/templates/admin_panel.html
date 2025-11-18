@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Panel de Administración{% endblock %}
+{% block content %}
+<section>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>Panel de Administración</h2>
+        <div>
+            <span>Bienvenido, <strong>{{ user.username }}</strong></span>
+            <a href="{% url 'logout' %}" class="delete-btn" style="margin-left: 15px;">Cerrar Sesión</a>
+        </div>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div style="color: {% if message.tags == 'success' %}green{% else %}red{% endif %}; 
+                        background: {% if message.tags == 'success' %}#e6ffe6{% else %}#ffe6e6{% endif %}; 
+                        padding: 10px; border-radius: 5px; margin: 10px 0; border: 1px solid {% if message.tags == 'success' %}green{% else %}red{% endif %};">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="file-list">
+        {% for file in files %}
+        <div class="file-item">
+            <h3>{{ file.project }}</h3>
+            <p><strong>Autor:</strong> {{ file.author }}</p>
+            <p><strong>Email:</strong> {{ file.email }}</p>
+            <p><strong>Categoría:</strong> {{ file.category }}</p>
+            <p><strong>Archivo:</strong> {{ file.file_name }} ({{ file.file_size }} bytes)</p>
+            <p><small>Subido: {{ file.date }}</small></p>
+            
+            <div class="file-actions">
+                <a href="{% url 'edit_file' file.id %}" class="edit-btn">✏️ Editar</a>
+                <a href="{% url 'delete_file' file.id %}" class="delete-btn">🗑️ Eliminar</a>
+                {% if file.file %}
+                <a href="{{ file.file.url }}" class="download-btn" download>📥 Descargar</a>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p>No hay archivos subidos aún.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

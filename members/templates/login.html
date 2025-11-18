@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<section>
+    <h2>Iniciar Sesión</h2>
+    {% if error %}
+        <p style="color: red; background: #ffe6e6; padding: 10px; border-radius: 5px;">{{ error }}</p>
+    {% endif %}
+    
+    <div style="max-width: 400px; margin: 0 auto;">
+        <form method="post">
+            {% csrf_token %}
+            <label for="username">Usuario:</label>
+            <input type="text" id="username" name="username" required style="width: 100%;">
+            
+            <label for="password" style="margin-top: 15px; display: block;">Contraseña:</label>
+            <input type="password" id="password" name="password" required style="width: 100%;">
+            
+            <button type="submit" style="margin-top: 20px; width: 100%;">Ingresar al Sistema</button>
+        </form>
+        
+        <div style="margin-top: 20px; padding: 15px; background: #f0f8ff; border-radius: 5px;">
+            <h4>Usa el usuario creado con:</h4>
+            <p><code>python manage.py createsuperuser</code></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

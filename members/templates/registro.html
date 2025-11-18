@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Registro - Repositorio Académico{% endblock %}
+{% block content %}
+<section>
+    <h2>Crear Cuenta</h2>
+    <p>Regístrate para acceder al sistema de gestión de trabajos académicos.</p>
+    
+    {% if errores %}
+        <div style="color: red; background: #ffe6e6; padding: 15px; border-radius: 5px; margin: 15px 0; border: 1px solid red;">
+            <strong>Errores:</strong>
+            <ul style="margin: 10px 0 0 20px;">
+                {% for error in errores %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+    
+    <div style="max-width: 500px; margin: 30px auto; padding: 25px; background: #f9f9f9; border-radius: 8px;">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div>
+                    <label for="first_name">Nombre:</label>
+                    <input type="text" id="first_name" name="first_name" value="{{ form_data.first_name }}" style="width: 100%;">
+                </div>
+                <div>
+                    <label for="last_name">Apellido:</label>
+                    <input type="text" id="last_name" name="last_name" value="{{ form_data.last_name }}" style="width: 100%;">
+                </div>
+            </div>
+            
+            <label for="username" style="margin-top: 15px; display: block;">Usuario:*</label>
+            <input type="text" id="username" name="username" value="{{ form_data.username }}" required style="width: 100%;">
+            <small>Mínimo 3 caracteres</small>
+            
+            <label for="email" style="margin-top: 15px; display: block;">Correo Electrónico:*</label>
+            <input type="email" id="email" name="email" value="{{ form_data.email }}" required style="width: 100%;">
+            
+            <label for="password1" style="margin-top: 15px; display: block;">Contraseña:*</label>
+            <input type="password" id="password1" name="password1" required style="width: 100%;">
+            <small>Mínimo 8 caracteres</small>
+            
+            <label for="password2" style="margin-top: 10px; display: block;">Confirmar Contraseña:*</label>
+            <input type="password" id="password2" name="password2" required style="width: 100%;">
+            
+            <button type="submit" style="margin-top: 20px; width: 100%; padding: 12px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                Crear Cuenta
+            </button>
+        </form>
+        
+        <div style="margin-top: 20px; text-align: center; padding-top: 20px; border-top: 1px solid #ddd;">
+            <p>¿Ya tienes una cuenta? <a href="{% url 'login' %}" style="color: #FF3B3B;">Inicia sesión aquí</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}
